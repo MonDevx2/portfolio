@@ -17,6 +17,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="th" className={lineSeed.variable}>
       <body className="font-sans">
+        <noscript>
+          <style>{'.reveal{opacity:1!important;transform:none!important}.timeline-line{transform:none!important}'}</style>
+        </noscript>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
           ข้ามไปที่เนื้อหา
         </a>
