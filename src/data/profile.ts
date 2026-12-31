@@ -19,13 +19,6 @@ export const profile = {
   },
 };
 
-export const facts = [
-  { value: 2022, suffix: '', label: 'เริ่มทำงานสาย Full Stack' },
-  { value: 3, suffix: '', label: 'องค์กรที่เคยร่วมงาน' },
-  { value: 4, suffix: '', label: 'โปรเจคที่เปิดซอร์สโค้ด' },
-  { value: 4, suffix: '', label: 'แพลตฟอร์ม: เว็บ มือถือ เดสก์ท็อป API' },
-];
-
 export const skills: { group: string; note: string; items: string[] }[] = [
   { group: 'Frontend', note: 'ใช้ทำงานทุกวัน', items: ['React', 'Next.js', 'TypeScript', 'Redux', 'Tailwind CSS', 'Material UI', 'Vue.js'] },
   { group: 'Backend', note: 'ทั้งงานธนาคารและโปรเจคส่วนตัว', items: ['Spring Boot', 'Java', 'Kotlin', 'Node.js', 'Express', 'Rust (Axum)', 'VB.NET'] },
@@ -35,15 +28,14 @@ export const skills: { group: string; note: string; items: string[] }[] = [
   { group: 'กำลังศึกษา', note: 'ของที่เล่นอยู่ช่วงนี้', items: ['LLM + Web', 'LangChain', 'Ollama', 'n8n', 'Kubernetes'] },
 ];
 
-/** Shown in the scrolling ribbon under the hero. */
-export const marquee = ['React', 'Next.js', 'Spring Boot', 'Flutter', 'Rust', 'PostgreSQL', 'TypeScript', 'Docker', 'Tauri', 'Node.js', 'Jenkins', 'SQL Server', 'Tailwind CSS', 'Kotlin'];
-
 export type Job = {
   company: string;
   url?: string;
   logo?: string;
   title: string;
-  period: string;
+  /** [year, month]. No end means the job is ongoing. */
+  start: [number, number];
+  end?: [number, number];
   current?: boolean;
   tech: string[];
   summary: string;
@@ -55,7 +47,7 @@ export const jobs: Job[] = [
     company: 'ธนาคารเพื่อการเกษตรและสหกรณ์การเกษตร (ธ.ก.ส.)',
     url: 'https://www.baac.or.th/',
     title: 'Full Stack Developer',
-    period: 'ส.ค. 2022 – ปัจจุบัน',
+    start: [2022, 8],
     current: true,
     tech: ['React.js', 'Node.js', 'Spring Boot', 'SQL Server', 'PostgreSQL', 'Jenkins', 'Docker'],
     summary: 'ดูแลระบบ back-office ด้านสินเชื่อที่พนักงานทุกสาขาใช้งาน',
@@ -70,7 +62,8 @@ export const jobs: Job[] = [
     url: 'https://www.puumsoft.com/',
     logo: '/images/puumsoft.webp',
     title: 'Full Stack Developer',
-    period: 'ม.ค. 2022 – ก.ค. 2022',
+    start: [2022, 1],
+    end: [2022, 7],
     tech: ['VB.NET', 'SQL Server', 'RDLC', 'Flutter'],
     summary: 'ร่วมพัฒนา "Coach" ระบบบริหารงานบุคคล (HRM/HRD) สำหรับองค์กร',
     points: [
@@ -82,7 +75,8 @@ export const jobs: Job[] = [
   {
     company: 'RISE CONSULTING CO., LTD.',
     title: '.NET Developer (ฝึกงาน)',
-    period: 'พ.ค. 2021 – ก.ย. 2021',
+    start: [2021, 5],
+    end: [2021, 9],
     tech: ['.NET', 'SQL Server'],
     summary: 'ฝึกงานในทีมที่ดูแลระบบบนแพลตฟอร์มสาขาธนาคาร',
     points: [

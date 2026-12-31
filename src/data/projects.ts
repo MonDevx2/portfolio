@@ -20,7 +20,7 @@ export type Project = {
   related?: string[];
   /** How the project started, when known. */
   origin?: string;
-  /** Accent colour used for the card glow. */
+  /** Ink colour for the note, its pattern and its labels. Dark enough for text on paper. */
   accent: string;
 };
 
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     ],
     role: 'ออกแบบฐานข้อมูล 16 ตาราง เขียน API เว็บลูกค้า แอปเดสก์ท็อป และเอกสารทั้งชุด',
     origin: 'เริ่มจากเว็บ Spring Boot + MySQL ที่ทำส่งวิชา Web Programming สมัยเรียน แล้วเขียนใหม่ทั้งระบบ',
-    accent: '#f5c451',
+    accent: '#94630c',
     highlights: [
       { title: 'จองห้องและจ่ายเงินออนไลน์', detail: 'เช็คห้องว่างแบบเรียลไทม์ ราคาตามฤดูกาลและโค้ดส่วนลด จ่ายด้วย PromptPay QR (EMVCo) แล้วแนบสลิป เว็บใช้ได้ทั้งไทยและอังกฤษ' },
       { title: 'แอป Front Desk 11 โมดูล', detail: 'ผังห้อง 20 ห้อง เช็คอิน/เอาท์ Folio และมินิบาร์ ตรวจสลิป แจ้งซ่อม คลังสินค้า พนักงาน และ Audit Log' },
@@ -81,7 +81,7 @@ export const projects: Project[] = [
       'เวอร์ชันแรกเป็น React กับ Firebase พอฟีเจอร์เยอะขึ้นเลยย้ายมาเป็น Rust (Axum) กับ PostgreSQL ทั้งหมด แล้วไล่ตรวจตาม OWASP Top 10 เจอและแก้ไป 20 จุด',
     ],
     role: 'ย้ายระบบจาก React 17 + Firebase มาเป็น Rust + PostgreSQL + Next.js SSR แล้วทำฟีเจอร์ต่อจนถึง v2.5',
-    accent: '#38bdf8',
+    accent: '#1a6496',
     highlights: [
       { title: 'ค้นหาบนแผนที่', detail: 'ค้นตามกรอบพื้นที่ หรือตามรัศมีจากสถานีรถไฟฟ้า 43 สถานี (BTS, MRT, ARL, SRT) พร้อมจัดกลุ่มหมุด' },
       { title: 'Financial Suite 4 แบบ', detail: 'ผ่อนบ้านเทียบดอกเบี้ยธนาคาร, DSR, ค่าโอนและภาษีที่กรมที่ดิน และผลตอบแทนการปล่อยเช่า' },
@@ -122,7 +122,7 @@ export const projects: Project[] = [
       'ใช้ Riverpod จัดการ state กับ GoRouter 25 เส้นทาง เรื่อง security ทำตามแนวทาง OWASP MASVS และมีเทสต์ 44 ตัวรันใน CI ทุกครั้งที่ push',
     ],
     role: 'เขียนแอปทั้งหมดให้ฟีเจอร์เท่ากับเว็บ และออกแบบแถบนำทางแบบ Floating Pill เอง',
-    accent: '#34d399',
+    accent: '#17704d',
     highlights: [
       { title: 'ค้นหาและแผนที่', detail: 'สลับรายการกับแผนที่ ค้นในพื้นที่ที่เลื่อนดู และค้นตามรัศมีสถานีรถไฟฟ้า' },
       { title: 'เครื่องคิดเงิน 4 โหมด', detail: 'ผ่อนบ้าน, DSR, ค่าโอนและภาษี, ผลตอบแทนการปล่อยเช่า ใน bottom sheet เดียว' },
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     ],
     role: 'ทำตั้งแต่เวอร์ชันแรก และตั้ง GitHub Actions ให้ build APK กับ IPA เองทุกครั้งที่ออกเวอร์ชันใหม่',
     origin: 'เริ่มจากมินิโปรเจควิชา Mobile Application สมัยเรียน',
-    accent: '#a78bfa',
+    accent: '#6545ad',
     highlights: [
       { title: 'ค้นหาทันทีขณะพิมพ์', detail: 'แยกภาษาอังกฤษกับไทยให้อัตโนมัติ เรียงคำที่ตรงที่สุดก่อน และไฮไลต์ส่วนที่ตรงกัน' },
       { title: 'หน้ารายละเอียดครบ', detail: 'ทุกความหมายจัดกลุ่มตามชนิดของคำ ประโยคตัวอย่าง ลักษณนาม คำพ้องและคำตรงข้าม' },
