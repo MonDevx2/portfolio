@@ -1,6 +1,6 @@
 export const profile = {
   handle: 'MonDevx',
-  nickname: 'มน',
+  nickname: 'ม่อน',
   fullName: 'Peemapod Neamkur',
   role: 'Full Stack Developer',
   location: 'กรุงเทพฯ',
