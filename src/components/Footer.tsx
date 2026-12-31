@@ -4,15 +4,15 @@ import { projects } from '@/data/projects';
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-slate-400">
+    <footer className="bg-ink text-sheet/75">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="flex items-center gap-2.5 font-extrabold text-white">
-            <span className="logo-mark grid h-9 w-9 place-items-center rounded-full text-sm text-ink">M</span>
+            <span className="display grid h-9 w-9 place-items-center rounded-lg bg-sheet text-lg text-ink">M</span>
             {profile.handle}
           </p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            เว็บนี้เป็น static site ทำด้วย Next.js ทุกครั้งที่ merge เข้า main ระบบจะออก Release และ deploy ขึ้น GitHub Pages ให้เอง
+            เว็บรวมผลงานของม่อน ทำด้วย Next.js และเปิดโค้ดไว้บน GitHub
           </p>
         </div>
         <div>
@@ -20,7 +20,7 @@ export function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             {projects.map((p) => (
               <li key={p.slug}>
-                <Link href={`/projects/${p.slug}/`} className="transition hover:text-gold">
+                <Link href={`/projects/${p.slug}/`} className="transition hover:text-white hover:underline">
                   {p.name}
                 </Link>
               </li>
@@ -28,11 +28,11 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="text-sm font-bold text-white">ช่องทางอื่น</p>
+          <p className="text-sm font-bold text-white">ช่องทางติดต่อ</p>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><a href={profile.links.linkedin} className="transition hover:text-gold">LinkedIn</a></li>
-            <li><a href={profile.links.github} className="transition hover:text-gold">GitHub</a></li>
-            <li><a href={`${profile.links.github}/portfolio`} className="transition hover:text-gold">ซอร์สโค้ดเว็บนี้</a></li>
+            <li><a href={profile.links.linkedin} className="transition hover:text-white hover:underline">LinkedIn</a></li>
+            <li><a href={profile.links.github} className="transition hover:text-white hover:underline">GitHub</a></li>
+            <li><a href={`${profile.links.github}/portfolio`} className="transition hover:text-white hover:underline">โค้ดของเว็บนี้</a></li>
           </ul>
         </div>
       </div>

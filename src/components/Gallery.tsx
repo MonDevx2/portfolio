@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Shot } from '@/data/projects';
 import { asset } from './asset';
-import { Reveal } from './motion';
 
 export function Gallery({ shots, kind }: { shots: Shot[]; kind: 'web' | 'mobile' }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -31,23 +30,23 @@ export function Gallery({ shots, kind }: { shots: Shot[]; kind: 'web' | 'mobile'
     <>
       <ul className={`grid gap-5 ${grid}`}>
         {shots.map((s, i) => (
-          <Reveal as="li" key={s.src} delay={(i % 4) * 80}>
+          <li key={s.src}>
             <button type="button" onClick={() => setOpen(i)} className="group block w-full text-left">
               <img
                 src={asset(s.src)}
                 alt={s.caption}
                 loading="lazy"
-                className={`w-full rounded-xl border border-slate-200 bg-white shadow-sm transition duration-500 group-hover:-translate-y-1 group-hover:shadow-xl ${kind === 'mobile' ? 'aspect-[9/19.5] object-cover object-top' : 'aspect-[16/10] object-contain bg-slate-100 p-2'}`}
+                className={`w-full rounded-lg bg-sheet shadow-shot transition duration-300 group-hover:-translate-y-1 ${kind === 'mobile' ? 'aspect-[9/19.5] object-cover object-top' : 'aspect-[16/10] object-contain p-2'}`}
               />
-              <span className="mt-2 block text-sm text-slate-600">{s.caption}</span>
+              <span className="mt-2 block text-sm text-muted">{s.caption}</span>
             </button>
-          </Reveal>
+          </li>
         ))}
       </ul>
 
       {open !== null && (
-        <div role="dialog" aria-modal="true" aria-label={shots[open].caption} className="page-enter fixed inset-0 z-[60] flex flex-col bg-ink/95 p-4 backdrop-blur" onClick={close}>
-          <div className="flex items-center justify-between text-sm text-slate-300">
+        <div role="dialog" aria-modal="true" aria-label={shots[open].caption} className="fixed inset-0 z-[60] flex flex-col bg-ink/95 p-4 backdrop-blur" onClick={close}>
+          <div className="flex items-center justify-between text-sm text-sheet/80">
             <span>
               {open + 1} / {shots.length} · {shots[open].caption}
             </span>
@@ -56,11 +55,11 @@ export function Gallery({ shots, kind }: { shots: Shot[]; kind: 'web' | 'mobile'
             </button>
           </div>
           <div className="flex min-h-0 flex-1 items-center justify-center gap-3 py-4" onClick={(e) => e.stopPropagation()}>
-            <button type="button" onClick={() => step(-1)} className="rounded-full p-3 text-2xl text-white hover:bg-white/10" aria-label="ภาพก่อนหน้า">
+            <button type="button" onClick={() => step(-1)} className="shrink-0 rounded-full p-3 text-2xl text-white hover:bg-white/10" aria-label="ภาพก่อนหน้า">
               ‹
             </button>
             <img src={asset(shots[open].src)} alt={shots[open].caption} className="max-h-full max-w-full rounded-lg object-contain" />
-            <button type="button" onClick={() => step(1)} className="rounded-full p-3 text-2xl text-white hover:bg-white/10" aria-label="ภาพถัดไป">
+            <button type="button" onClick={() => step(1)} className="shrink-0 rounded-full p-3 text-2xl text-white hover:bg-white/10" aria-label="ภาพถัดไป">
               ›
             </button>
           </div>

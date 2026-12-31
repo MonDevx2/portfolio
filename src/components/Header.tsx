@@ -6,9 +6,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { profile } from '@/data/profile';
 
 const nav = [
-  { id: 'about', label: 'เกี่ยวกับ' },
   { id: 'projects', label: 'ผลงาน' },
   { id: 'experience', label: 'ประสบการณ์' },
+  { id: 'about', label: 'เกี่ยวกับ' },
   { id: 'skills', label: 'ทักษะ' },
 ];
 
@@ -105,23 +105,23 @@ export function Header() {
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
         <div
-          className={`nav-shell pointer-events-auto relative mx-auto max-w-5xl rounded-full transition-all duration-500 ${
-            scrolled ? 'nav-shell--scrolled' : ''
+          className={`pointer-events-auto relative mx-auto max-w-6xl rounded-xl bg-sheet/95 ring-1 ring-ink/15 backdrop-blur transition-shadow duration-300 ${
+            scrolled ? 'shadow-sheet' : ''
           }`}
         >
-          <div className={`relative flex items-center justify-between gap-3 overflow-hidden rounded-full pl-2 pr-2 transition-all duration-500 sm:pl-3 ${scrolled ? 'h-14' : 'h-16'}`}>
-            <Link href="/" className="group flex items-center gap-2.5 rounded-full py-1 pr-2 font-extrabold text-white" aria-label="กลับหน้าแรก">
-              <span className="logo-mark grid h-9 w-9 place-items-center rounded-full text-sm text-ink">M</span>
+          <div className={`relative flex items-center justify-between gap-3 overflow-hidden rounded-xl pl-2 pr-2 transition-all duration-500 sm:pl-3 ${scrolled ? 'h-14' : 'h-16'}`}>
+            <Link href="/" className="group flex items-center gap-2.5 rounded-lg py-1 pr-2 font-extrabold text-ink" aria-label="กลับหน้าแรก">
+              <span className="display grid h-10 w-10 place-items-center rounded-lg bg-ink text-xl text-sheet">M</span>
               <span className="hidden flex-col leading-none sm:flex">
                 <span>{profile.handle}</span>
-                <span className="mt-0.5 text-[11px] font-normal text-slate-400">{profile.role}</span>
+                <span className="mt-0.5 text-xs font-normal text-muted">{profile.role}</span>
               </span>
             </Link>
 
             <div ref={listRef} className="relative hidden items-center md:flex">
               <span
                 aria-hidden
-                className="nav-indicator absolute inset-y-0 rounded-full transition-all duration-500 ease-[cubic-bezier(.2,.9,.3,1.2)]"
+                className="absolute inset-y-0 left-0 rounded-lg bg-ink transition-all duration-300 ease-out"
                 style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width, opacity: indicator.visible ? 1 : 0 }}
               />
               {nav.map((item) => (
@@ -132,8 +132,8 @@ export function Header() {
                   }}
                   href={`/#${item.id}`}
                   aria-current={active === item.id ? 'true' : undefined}
-                  className={`relative z-10 rounded-full px-4 py-2 text-sm transition-colors duration-300 ${
-                    active === item.id ? 'text-ink' : 'text-slate-300 hover:text-white'
+                  className={`relative z-10 rounded-lg px-4 py-2.5 font-bold transition-colors duration-300 ${
+                    active === item.id ? 'text-sheet' : 'text-muted hover:text-ink'
                   }`}
                 >
                   {item.label}
@@ -142,10 +142,10 @@ export function Header() {
             </div>
 
             <div className="flex items-center gap-1.5">
-              <a href={profile.links.github} className="grid h-10 w-10 place-items-center rounded-full text-slate-300 transition hover:bg-white/10 hover:text-white" aria-label="GitHub">
+              <a href={profile.links.github} className="grid h-11 w-11 place-items-center rounded-lg text-muted transition hover:bg-paper hover:text-ink" aria-label="GitHub">
                 <GitHubIcon className="h-5 w-5" />
               </a>
-              <Link href="/#contact" className="shine hidden rounded-full bg-gold px-4 py-2 text-sm font-bold text-ink transition hover:bg-[#ffd36e] sm:inline-block">
+              <Link href="/#contact" className="hidden rounded-lg bg-rose px-4 py-2.5 font-bold text-white transition hover:bg-ink sm:inline-block">
                 ติดต่อผม
               </Link>
               <button
@@ -154,7 +154,7 @@ export function Header() {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? 'ปิดเมนู' : 'เปิดเมนู'}
-                className="grid h-10 w-10 place-items-center rounded-full text-white transition hover:bg-white/10 md:hidden"
+                className="grid h-11 w-11 place-items-center rounded-lg text-ink transition hover:bg-paper md:hidden"
               >
                 <span className="relative block h-3.5 w-5">
                   <span className={`absolute left-0 h-0.5 w-5 rounded bg-current transition-all duration-300 ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
@@ -164,29 +164,27 @@ export function Header() {
               </button>
             </div>
 
-            <span aria-hidden className="nav-progress absolute bottom-0 left-6 right-6 h-[2px] origin-left rounded-full" style={{ transform: `scaleX(${progress})` }} />
+            <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-rose" style={{ transform: `scaleX(${progress})` }} />
           </div>
         </div>
 
         <div
           id="mobile-menu"
-          className={`pointer-events-auto mx-auto mt-2 max-w-5xl origin-top overflow-hidden rounded-3xl border border-white/10 bg-ink/95 backdrop-blur-xl transition-all duration-500 md:hidden ${
-            open ? 'max-h-[80vh] scale-100 opacity-100' : 'pointer-events-none max-h-0 scale-95 opacity-0'
+          className={`pointer-events-auto mx-auto mt-2 max-w-6xl origin-top overflow-hidden rounded-xl bg-sheet shadow-sheet ring-1 ring-ink/15 transition-all duration-300 md:hidden ${
+            open ? 'visible max-h-[80vh] opacity-100' : 'invisible max-h-0 opacity-0'
           }`}
         >
           <nav aria-label="เมนูหลัก" className="flex flex-col p-3">
-            {[...nav, { id: 'contact', label: 'ติดต่อ' }].map((item, i) => (
+            {[...nav, { id: 'contact', label: 'ติดต่อ' }].map((item) => (
               <Link
                 key={item.id}
                 href={`/#${item.id}`}
                 onClick={() => setOpen(false)}
-                style={{ transitionDelay: open ? `${80 + i * 50}ms` : '0ms' }}
-                className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg font-bold transition-all duration-500 ${
+                className={`rounded-lg px-4 py-3.5 text-lg font-bold transition-all duration-300 ${
                   open ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
-                } ${active === item.id ? 'bg-white/10 text-gold' : 'text-white hover:bg-white/5'}`}
+                } ${active === item.id ? 'bg-ink text-sheet' : 'text-ink hover:bg-paper'}`}
               >
                 {item.label}
-                <span className="text-sm text-slate-500">0{i + 1}</span>
               </Link>
             ))}
           </nav>
@@ -197,7 +195,7 @@ export function Header() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="กลับขึ้นด้านบน"
-        className={`fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-ink text-gold shadow-lg ring-1 ring-white/10 transition-all duration-500 hover:-translate-y-1 ${
+        className={`fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-lg bg-ink text-sheet shadow-sheet transition-all duration-500 hover:-translate-y-1 ${
           progress > 0.15 ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
         }`}
       >

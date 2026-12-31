@@ -1,269 +1,211 @@
-import Link from 'next/link';
 import { projects } from '@/data/projects';
-import { education, facts, jobs, marquee, profile, skills, training } from '@/data/profile';
-import { ProjectCard } from '@/components/ProjectCard';
+import { education, jobs, profile, skills, training } from '@/data/profile';
 import { asset } from '@/components/asset';
-import { CountUp, Parallax, Reveal, RotatingWord } from '@/components/motion';
+import { HeroRosette } from '@/components/HeroRosette';
+import { Microprint } from '@/components/Microprint';
+import { ProjectNote } from '@/components/ProjectNote';
+import { Rosette } from '@/components/Rosette';
+import { Tenure } from '@/components/Tenure';
+import { Reveal, RotatingWord } from '@/components/motion';
 
-function SectionHeading({ eyebrow, title, children }: { eyebrow: string; title: string; children?: React.ReactNode }) {
-  return (
-    <Reveal>
-      <p className="eyebrow">
-        <span className="h-px w-8 bg-gold-dark" />
-        {eyebrow}
-      </p>
-      <h2 className="section-title mt-2">{title}</h2>
-      {children && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">{children}</p>}
-    </Reveal>
-  );
-}
+const mmYYYY = ([y, m]: [number, number]) => `${String(m).padStart(2, '0')}/${y}`;
+
+const ledgerCols = 'lg:grid lg:grid-cols-[8.5rem_1fr_8rem_9rem] lg:gap-6';
 
 export default function Home() {
-  const hotel = projects[0];
-  const property = projects[1];
-  const mobile = projects[2];
+  // Oldest first, the way a passbook is printed.
+  const history = [...jobs].reverse();
+  const web = projects.filter((p) => p.shotKind === 'web');
+  const mobile = projects.filter((p) => p.shotKind === 'mobile');
 
   return (
-    <div className="page-enter">
-      {/* ---------- Hero ---------- */}
-      <section className="relative isolate overflow-hidden bg-ink pt-28 text-white sm:pt-32">
-        <div aria-hidden className="hero-grid absolute inset-0 -z-10" />
-        <div aria-hidden className="aurora -left-24 top-10 -z-10 h-80 w-80 bg-[#1d4ed8]" />
-        <div aria-hidden className="aurora right-0 top-40 -z-10 h-96 w-96 bg-gold/60 [animation-delay:-6s]" />
-        <div aria-hidden className="aurora bottom-0 left-1/3 -z-10 h-72 w-72 bg-[#7c3aed]/70 [animation-delay:-12s]" />
-
-        <div className="container-page grid gap-14 pb-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pb-28">
-          <div>
-            <Reveal>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-slate-300 backdrop-blur">
-                <span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" />
-                {profile.role} · {profile.location}
-              </p>
-            </Reveal>
-            <Reveal delay={100}>
-              <h1 className="mt-6 text-4xl font-extrabold leading-[1.2] sm:text-6xl">
-                สวัสดีครับ ผม{profile.nickname}
-                <span className="mt-3 block text-2xl font-bold leading-snug text-slate-300 sm:text-4xl">
-                  ผมชอบสร้าง <RotatingWord words={profile.roles} />
-                  <span className="block">ที่คนใช้งานได้จริงทุกวัน</span>
-                </span>
-              </h1>
-            </Reveal>
-            <Reveal delay={200}>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">{profile.intro}</p>
-            </Reveal>
-            <Reveal delay={300}>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <a href="#projects" className="btn-gold shine">
-                  ดูผลงาน
-                </a>
-                <a href={profile.links.linkedin} className="btn-ghost">
-                  LinkedIn
-                </a>
-                <a href={asset('/docs/MonDevx-Portfolio-TH.pdf')} className="btn-ghost">
-                  ดาวน์โหลด PDF
-                </a>
-              </div>
-            </Reveal>
+    <>
+      {/* ---------- Cover ---------- */}
+      <section className="relative isolate overflow-hidden">
+        <div className="container-page relative pb-32 pt-28 sm:pb-20 sm:pt-32">
+          <HeroRosette />
+          <h1>
+            <span className="sr-only">{profile.fullName} </span>
+            <span className="display -ml-1 block text-[clamp(7.5rem,24vw,18rem)] !leading-[1.25] text-ink">{profile.nickname}</span>
+          </h1>
+          <p className="display max-w-2xl text-2xl sm:text-4xl">
+            ผมทำ<RotatingWord words={profile.roles} />
+            <span className="block">ที่ใช้งานได้จริง</span>
+          </p>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed">{profile.intro}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#projects" className="btn-solid">ดูผลงาน</a>
+            <a href={profile.links.linkedin} className="btn-line">LinkedIn</a>
+            <a href={asset('/docs/MonDevx-Portfolio-TH.pdf')} className="btn-line">ดาวน์โหลด PDF</a>
           </div>
-
-          {/* Floating stack of real screenshots */}
-          <Reveal variant="zoom" delay={200} className="relative hidden h-[440px] lg:block">
-            <Parallax strength={22} className="absolute inset-0">
-              <div className="float-slow absolute right-0 top-0 w-[88%] overflow-hidden rounded-2xl border border-white/15 shadow-2xl shadow-black/50">
-                <img src={asset(property.shots[0].src)} alt="" className="w-full" />
-              </div>
-            </Parallax>
-            <Parallax strength={36} className="absolute inset-0">
-              <div className="float-slower absolute bottom-0 left-0 w-[70%] overflow-hidden rounded-2xl border border-white/15 shadow-2xl shadow-black/60">
-                <img src={asset(hotel.shots[2].src)} alt="" className="w-full" />
-              </div>
-            </Parallax>
-            <Parallax strength={50} className="absolute inset-0">
-              <div className="float-slow absolute -bottom-6 right-6 w-[24%] overflow-hidden rounded-[1.4rem] border-4 border-ink-2 shadow-2xl shadow-black/60 [animation-delay:-3s]">
-                <img src={asset(mobile.shots[0].src)} alt="" className="w-full" />
-              </div>
-            </Parallax>
-          </Reveal>
         </div>
-
-        <div className="container-page pb-14">
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {facts.map((f, i) => (
-              <Reveal as="li" key={f.label} delay={i * 90} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition hover:border-gold/40 hover:bg-white/[0.07]">
-                <p className="text-3xl font-extrabold text-gold sm:text-4xl">
-                  <CountUp value={f.value} />
-                  {f.suffix}
-                </p>
-                <p className="mt-1 text-sm text-slate-400">{f.label}</p>
-              </Reveal>
+        <Microprint text="MONDEVX FULL STACK DEVELOPER" className="text-ink" />
+        <div className="bg-sheet">
+          <dl className="container-page grid grid-cols-2 gap-x-6 gap-y-5 py-7 lg:grid-cols-4">
+            {[
+              ['ชื่อ', profile.fullName],
+              ['ตำแหน่ง', profile.role],
+              ['ทำงานที่', 'ธ.ก.ส.'],
+              ['อยู่ที่', profile.location],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-sm text-muted">{k}</dt>
+                <dd className="mt-0.5 font-bold sm:text-lg">{v}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
+      </section>
 
-        <div className="marquee border-t border-white/10 py-5" aria-hidden>
-          <div className="marquee-track flex w-max gap-10 text-lg font-bold text-slate-500">
-            {[...marquee, ...marquee].map((m, i) => (
-              <span key={i} className="flex items-center gap-10 whitespace-nowrap">
-                {m}
-                <span className="text-gold/60">✦</span>
-              </span>
+      {/* ---------- Projects ---------- */}
+      <section id="projects" className="container-page scroll-mt-20 py-20 sm:py-28">
+        <h2 className="section-title">โปรเจคที่ทำ</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+          ทุกโปรเจคดูโค้ดได้บน GitHub กดเข้าไปดูรายละเอียดกับภาพหน้าจอเพิ่มเติมได้เลยครับ
+        </p>
+        <div className="mt-12 grid gap-6 sm:gap-8 md:grid-cols-2">
+          {web.map((p) => (
+            <Reveal key={p.slug} className="md:col-span-2">
+              <ProjectNote project={p} />
+            </Reveal>
+          ))}
+          {mobile.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 100}>
+              <ProjectNote project={p} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Experience as a passbook statement ---------- */}
+      <section id="experience" className="container-page scroll-mt-20 pb-20 sm:pb-28">
+        <h2 className="section-title">ประสบการณ์ทำงาน</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+          เรียงจากงานแรกจนถึงงานปัจจุบัน เวลารวมนับช่วงฝึกงานด้วยครับ
+        </p>
+
+        <div className="sheet mt-10 overflow-hidden">
+          <div aria-hidden className={`hidden bg-ink px-8 py-3 text-sm font-bold text-sheet ${ledgerCols}`}>
+            <span>ช่วงเวลา</span>
+            <span>งาน</span>
+            <span className="text-right">ระยะเวลา</span>
+            <span className="text-right">รวม</span>
+          </div>
+          <ol className="divide-y divide-rule">
+            <li className={`px-5 py-6 sm:px-8 ${ledgerCols}`}>
+              <p className="figures font-bold text-muted">{education.year}</p>
+              <Reveal variant="print" className="mt-2 flex items-start gap-4 lg:mt-0">
+                <img src={asset(education.logo)} alt="" className="h-12 w-12 shrink-0 object-contain" />
+                <div>
+                  <h3 className="text-lg font-extrabold">{education.degree}</h3>
+                  <p className="text-muted">
+                    <a href={education.url} className="underline-offset-4 hover:underline">{education.school}</a>
+                  </p>
+                  <p className="mt-2 leading-relaxed">{education.detail}</p>
+                </div>
+              </Reveal>
+            </li>
+            {history.map((job, i) => (
+              <li key={job.company} className={`px-5 py-7 sm:px-8 ${ledgerCols} ${job.current ? 'bg-paper/60' : ''}`}>
+                <p className="figures font-bold text-muted">
+                  {mmYYYY(job.start)}
+                  <span className="lg:block">
+                    <span className="lg:hidden"> – </span>
+                    {job.end ? mmYYYY(job.end) : <span className="font-sans">ปัจจุบัน</span>}
+                  </span>
+                </p>
+                <Reveal variant="print" className="mt-2 lg:mt-0">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <h3 className="text-lg font-extrabold">{job.title}</h3>
+                    {job.current && <span className="stamp mb-1">งานปัจจุบัน</span>}
+                  </div>
+                  <p className="text-muted">
+                    {job.url ? <a href={job.url} className="underline-offset-4 hover:underline">{job.company}</a> : job.company}
+                  </p>
+                  <p className="mt-3 font-bold">{job.summary}</p>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 leading-relaxed marker:text-rose">
+                    {job.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-sm text-muted">{job.tech.join(', ')}</p>
+                </Reveal>
+                <p className="mt-4 flex justify-between font-bold lg:mt-0 lg:block lg:text-right">
+                  <span className="text-sm font-normal text-muted lg:sr-only">ระยะเวลา</span>
+                  <Tenure sign="+" periods={[job]} />
+                </p>
+                <p className={`mt-1 flex justify-between font-bold lg:mt-0 lg:block lg:text-right ${job.current ? 'text-rose' : ''}`}>
+                  <span className="text-sm font-normal text-muted lg:sr-only">รวม</span>
+                  <Tenure periods={history.slice(0, i + 1)} />
+                </p>
+              </li>
+            ))}
+          </ol>
+          <div className="border-t-2 border-ink px-5 py-6 sm:px-8">
+            {training.map((t) => (
+              <div key={t.title} className="lg:grid lg:grid-cols-[8.5rem_1fr] lg:gap-6">
+                <p className="text-muted">อบรม <span className="figures font-bold">{t.year}</span></p>
+                <div className="mt-1 max-w-2xl lg:mt-0">
+                  <h3 className="font-extrabold">{t.title}</h3>
+                  <p className="text-muted">{t.org}</p>
+                  <p className="mt-1 leading-relaxed">{t.detail}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ---------- About ---------- */}
-      <section id="about" className="container-page scroll-mt-24 py-24">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <SectionHeading eyebrow="เกี่ยวกับผม" title="จากการบ้านสมัยเรียน สู่ระบบที่ใช้กันทุกสาขา" />
-            <Reveal delay={150}>
-              <div className="mt-8 flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <img src={asset(education.logo)} alt="" className="h-14 w-14 rounded-xl object-contain" />
-                <div>
-                  <p className="font-extrabold text-ink">{education.school}</p>
-                  <p className="text-sm text-slate-600">
-                    {education.degree} · จบปี {education.year}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <div className="space-y-5 text-lg leading-relaxed text-slate-700">
-            {profile.about.map((p, i) => (
-              <Reveal as="p" key={i} delay={i * 120}>
-                {p}
-              </Reveal>
+      <section id="about" className="scroll-mt-20 bg-ink text-sheet">
+        <div className="container-page grid gap-10 py-20 sm:py-28 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+          <h2 className="display text-4xl sm:text-5xl">เกี่ยวกับผม</h2>
+          <div className="space-y-5 text-lg leading-relaxed text-sheet/85">
+            {profile.about.map((p) => (
+              <p key={p}>{p}</p>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ---------- Projects ---------- */}
-      <section id="projects" className="scroll-mt-24 bg-white py-24">
-        <div className="container-page">
-          <SectionHeading eyebrow="ผลงาน" title="โปรเจคที่ภูมิใจ">
-            ทุกตัวเปิดโค้ดไว้บน GitHub มีทั้ง README และเอกสาร PDF ลองกดเข้าไปดูเรื่องราวเบื้องหลัง ภาพหน้าจอ และเหตุผลที่เลือกใช้แต่ละเทคโนโลยีได้ครับ
-          </SectionHeading>
-          <div className="mt-14 grid gap-8 md:grid-cols-2">
-            {projects.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 2) * 120} className="h-full">
-                <ProjectCard project={p} index={i} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Experience ---------- */}
-      <section id="experience" className="container-page scroll-mt-24 py-24">
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.6fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading eyebrow="ประสบการณ์" title="ที่ที่เคยทำงาน">
-              ส่วนใหญ่เป็นงานระบบองค์กรและธนาคาร ที่ต้องละเอียด ทดสอบเยอะ และต้องอยู่กับผู้ใช้จริงจนกว่าจะใช้งานได้
-            </SectionHeading>
-            {training.map((t) => (
-              <Reveal key={t.title} delay={150}>
-                <div className="mt-8 rounded-2xl bg-ink p-6 text-white">
-                  <p className="text-sm font-bold text-gold">Bootcamp · {t.year}</p>
-                  <p className="mt-2 font-extrabold leading-snug">{t.title}</p>
-                  <p className="mt-1 text-sm text-slate-400">{t.org}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">{t.detail}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal as="ol" className="relative space-y-6 pl-8">
-            <span aria-hidden className="timeline-line absolute bottom-2 left-[7px] top-2 w-0.5 rounded bg-gradient-to-b from-gold-dark via-slate-300 to-transparent" />
-            {jobs.map((job, i) => (
-              <Reveal as="li" key={job.company} delay={i * 150} variant="right" className="relative">
-                <span
-                  aria-hidden
-                  className={`absolute -left-8 top-7 h-4 w-4 rounded-full border-4 border-paper ${job.current ? 'pulse-dot bg-emerald-400' : 'bg-gold-dark'}`}
-                />
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-gold-dark">{job.period}</p>
-                    {job.current && <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">ทำงานอยู่ตอนนี้</span>}
-                  </div>
-                  <h3 className="mt-1 text-xl font-extrabold text-ink">{job.title}</h3>
-                  <p className="text-slate-600">{job.url ? <a href={job.url} className="hover:underline">{job.company}</a> : job.company}</p>
-                  <p className="mt-3 font-bold text-slate-700">{job.summary}</p>
-                  <ul className="mt-2 space-y-1.5 text-slate-600">
-                    {job.points.map((pt) => (
-                      <li key={pt} className="flex gap-2.5">
-                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {job.tech.map((t) => (
-                      <span key={t} className="tag">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </Reveal>
         </div>
       </section>
 
       {/* ---------- Skills ---------- */}
-      <section id="skills" className="scroll-mt-24 border-y border-slate-200 bg-white py-24">
-        <div className="container-page">
-          <SectionHeading eyebrow="ทักษะ" title="เครื่องมือที่หยิบใช้บ่อย">
-            ไม่ได้เก่งทุกตัวเท่ากัน แต่ทุกตัวในนี้เคยใช้ทำงานหรือทำโปรเจคจริงมาแล้ว
-          </SectionHeading>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {skills.map((s, i) => (
-              <Reveal key={s.group} delay={(i % 3) * 100}>
-                <div className="group h-full rounded-2xl border border-slate-200 bg-paper p-6 transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-white hover:shadow-lg">
-                  <p className="text-lg font-extrabold text-ink">{s.group}</p>
-                  <p className="text-sm text-slate-500">{s.note}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {s.items.map((item) => (
-                      <span key={item} className="tag group-hover:border-gold/40">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+      <section id="skills" className="container-page scroll-mt-20 py-20 sm:py-28">
+        <h2 className="section-title">ทักษะและเครื่องมือ</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">ที่เคยใช้ทั้งในงานประจำและโปรเจคส่วนตัว ส่วนแถวสุดท้ายกำลังศึกษาเพิ่มครับ</p>
+        <dl className="mt-10 border-t-2 border-ink">
+          {skills.map((s) => (
+            <div key={s.group} className="grid gap-x-8 gap-y-2 border-b border-ink/25 py-5 md:grid-cols-[17rem_1fr] md:items-baseline">
+              <dt>
+                <span className="display block text-2xl">{s.group}</span>
+                <span className="text-sm text-muted">{s.note}</span>
+              </dt>
+              <dd className="text-lg font-bold leading-relaxed">{s.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* ---------- Contact ---------- */}
-      <section id="contact" className="container-page scroll-mt-24 py-24">
-        <Reveal variant="zoom">
-          <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink px-8 py-16 text-center text-white sm:px-16">
-            <div aria-hidden className="hero-grid absolute inset-0 -z-10" />
-            <div aria-hidden className="aurora left-1/2 top-0 -z-10 h-72 w-72 -translate-x-1/2 bg-gold/50" />
-            <p className="font-bold text-gold">ติดต่อ</p>
-            <h2 className="mx-auto mt-3 max-w-2xl text-balance text-3xl font-extrabold leading-snug sm:text-4xl">มีงานอยากให้ช่วย หรืออยากคุยกันก่อน ทักมาได้เลยครับ</h2>
-            <p className="mx-auto mt-4 max-w-xl text-slate-300">ส่งข้อความหาผมทาง LinkedIn ได้ ถ้าเป็นเรื่องโค้ดของโปรเจคไหน จะเปิด Issue ใน GitHub ของโปรเจคนั้นก็ได้ครับ</p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <a href={profile.links.linkedin} className="btn-gold shine">
-                ส่งข้อความทาง LinkedIn
-              </a>
-              <a href={profile.links.github} className="btn-ghost">
-                ดู GitHub
-              </a>
+      {/* ---------- Contact slip ---------- */}
+      <section id="contact" className="container-page scroll-mt-20 pb-24 sm:pb-32">
+        <Reveal>
+          <div className="sheet grid overflow-hidden md:grid-cols-[16rem_1fr]">
+            <div className="perforated relative isolate grid min-h-44 place-items-center overflow-hidden border-b-2 md:border-b-0 md:border-r-2">
+              <Rosette seed="contact" colors={['#2f7a6c', '#b8325a', '#b07d1c']} className="absolute left-1/2 top-1/2 -z-10 w-[24rem] -translate-x-1/2 -translate-y-1/2" />
+              <span className="display rounded-lg bg-sheet px-4 py-1 text-2xl">ติดต่อ</span>
+            </div>
+            <div className="p-6 sm:p-12">
+              <h2 className="section-title">ทักมาคุยกันได้ครับ</h2>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+                สนใจร่วมงานหรือมีอะไรอยากสอบถาม ส่งข้อความมาทาง LinkedIn ได้เลย ถ้าเจอปัญหาในโปรเจคไหน เปิด Issue ไว้ใน GitHub ได้ครับ
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={profile.links.linkedin} className="btn-solid">ทักทาง LinkedIn</a>
+                <a href={profile.links.github} className="btn-line">ดู GitHub</a>
+              </div>
             </div>
           </div>
         </Reveal>
-        <Reveal delay={100}>
-          <p className="mt-6 text-center text-sm text-slate-500">
-            อยากดูภาพรวมแบบอ่านง่าย? <Link href="/projects/bfhotel/" className="font-bold text-ink underline decoration-gold decoration-2 underline-offset-4">เริ่มจากโปรเจคโรงแรม</Link>
-          </p>
-        </Reveal>
       </section>
-    </div>
+    </>
   );
 }
