@@ -28,7 +28,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const following = [...projects.slice(index + 1), ...projects.slice(0, index)];
   const next = following.find((p) => !project.related?.includes(p.slug)) ?? following[0];
   const others = [
-    ...(project.related ?? []).map(getProject).filter((p) => p !== undefined).map((p) => ({ label: 'โปรเจคที่ทำคู่กัน', project: p })),
+    ...(project.related ?? []).map(getProject).filter((p) => p !== undefined).map((p) => ({ label: 'โปรเจคที่ใช้คู่กัน', project: p })),
     { label: 'โปรเจคถัดไป', project: next },
   ];
   const mobile = project.shotKind === 'mobile';
@@ -39,12 +39,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <div className="container-page grid gap-12 pb-16 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
             <Link href="/#projects" className="-ml-2 inline-block p-2 text-muted underline-offset-4 hover:text-ink hover:underline">
-              กลับไปหน้าผลงาน
+              กลับไปดูผลงานทั้งหมด
             </Link>
             <h1 className="display mt-4 text-4xl sm:text-6xl">{project.name}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{project.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={project.repo} className="btn-solid">ดูซอร์สโค้ดบน GitHub</a>
+              <a href={project.repo} className="btn-solid">ดูโค้ดบน GitHub</a>
               <a href={asset(project.pdf)} className="btn-line">เอกสาร PDF</a>
             </div>
           </div>
@@ -87,12 +87,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           ))}
           <dl className="mt-8 space-y-5 border-t border-ink/25 pt-6">
             <div>
-              <dt className="font-bold text-[var(--note)]">งานที่ผมทำ</dt>
+              <dt className="font-bold text-[var(--note)]">ส่วนที่ผมทำ</dt>
               <dd className="mt-1 leading-relaxed">{project.role}</dd>
             </div>
             {project.origin && (
               <div>
-                <dt className="font-bold text-[var(--note)]">จุดเริ่มต้น</dt>
+                <dt className="font-bold text-[var(--note)]">ที่มา</dt>
                 <dd className="mt-1 leading-relaxed">{project.origin}</dd>
               </div>
             )}
@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       <section className="container-page py-20">
         <h2 className="section-title">ภาพหน้าจอ</h2>
-        <p className="mt-3 text-muted">กดที่ภาพเพื่อดูขนาดเต็ม ใช้ปุ่มลูกศรเลื่อนดูภาพถัดไปได้</p>
+        <p className="mt-3 text-muted">กดที่ภาพเพื่อดูขนาดเต็ม</p>
         <div className="mt-10">
           <Gallery shots={project.shots} kind={project.shotKind} />
         </div>

@@ -18,9 +18,9 @@ export function HeroRosette() {
         onClick={() => setSerial(String(Math.floor(Math.random() * 1e6)).padStart(6, '0'))}
         className="group absolute bottom-6 right-5 rounded-lg bg-sheet px-4 py-2.5 text-left text-sm shadow-sheet ring-1 ring-ink/15 transition hover:ring-ink sm:right-8"
       >
-        <span className="block font-bold text-ink">พิมพ์ลายใหม่</span>
+        <span className="block font-bold text-ink">สุ่มลายใหม่</span>
         <span className="block text-muted" aria-live="polite">
-          ลายหมายเลข <span className="figures font-bold text-rose">{serial}</span>
+          ลายที่ <span className="figures font-bold text-rose">{serial}</span>
         </span>
       </button>
     </>

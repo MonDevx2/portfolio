@@ -45,7 +45,7 @@ export function ProjectNote({ project }: { project: Project }) {
           <div className="mt-auto pt-8">
             <Microprint text={project.name.toUpperCase()} className="text-[var(--note)]" />
             <div className="mt-4 flex items-center justify-between text-sm font-bold">
-              <span className="text-ink underline decoration-[var(--note)] decoration-2 underline-offset-4">อ่านเรื่องของโปรเจคนี้</span>
+              <span className="text-ink underline decoration-[var(--note)] decoration-2 underline-offset-4">ดูรายละเอียด</span>
               <a href={project.repo} className="relative z-10 -m-2 p-2 text-muted transition hover:text-ink">
                 GitHub
               </a>

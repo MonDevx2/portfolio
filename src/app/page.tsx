@@ -29,8 +29,8 @@ export default function Home() {
             <span className="display -ml-1 block text-[clamp(7.5rem,24vw,18rem)] !leading-[1.25] text-ink">{profile.nickname}</span>
           </h1>
           <p className="display max-w-2xl text-2xl sm:text-4xl">
-            สร้าง <RotatingWord words={profile.roles} />
-            <span className="block">ที่คนใช้งานได้จริงทุกวัน</span>
+            ผมทำ<RotatingWord words={profile.roles} />
+            <span className="block">ที่ใช้งานได้จริง</span>
           </p>
           <p className="mt-6 max-w-lg text-lg leading-relaxed">{profile.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -46,7 +46,7 @@ export default function Home() {
               ['ชื่อ', profile.fullName],
               ['ตำแหน่ง', profile.role],
               ['ทำงานที่', 'ธ.ก.ส.'],
-              ['ประจำอยู่', profile.location],
+              ['อยู่ที่', profile.location],
             ].map(([k, v]) => (
               <div key={k}>
                 <dt className="text-sm text-muted">{k}</dt>
@@ -59,9 +59,9 @@ export default function Home() {
 
       {/* ---------- Projects ---------- */}
       <section id="projects" className="container-page scroll-mt-20 py-20 sm:py-28">
-        <h2 className="section-title">โปรเจคที่ภูมิใจ</h2>
+        <h2 className="section-title">โปรเจคที่ทำ</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          ทุกตัวเปิดโค้ดไว้บน GitHub มีทั้ง README และเอกสาร PDF ลายพื้นหลังของแต่ละโปรเจคสร้างจากชื่อของมันเอง จึงไม่มีลายไหนซ้ำกัน
+          ทุกโปรเจคดูโค้ดได้บน GitHub กดเข้าไปดูรายละเอียดกับภาพหน้าจอเพิ่มเติมได้เลยครับ
         </p>
         <div className="mt-12 grid gap-6 sm:gap-8 md:grid-cols-2">
           {web.map((p) => (
@@ -79,17 +79,17 @@ export default function Home() {
 
       {/* ---------- Experience as a passbook statement ---------- */}
       <section id="experience" className="container-page scroll-mt-20 pb-20 sm:pb-28">
-        <h2 className="section-title">รายการเดินประสบการณ์</h2>
+        <h2 className="section-title">ประสบการณ์ทำงาน</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          เรียงจากเก่าไปใหม่แบบสมุดบัญชี ทุกงานฝากเวลาเพิ่มเข้าไป ส่วนยอดสะสมนับรวมช่วงฝึกงานด้วย
+          เรียงจากงานแรกจนถึงงานปัจจุบัน เวลารวมนับช่วงฝึกงานด้วยครับ
         </p>
 
         <div className="sheet mt-10 overflow-hidden">
           <div aria-hidden className={`hidden bg-ink px-8 py-3 text-sm font-bold text-sheet ${ledgerCols}`}>
-            <span>วันที่</span>
-            <span>รายการ</span>
-            <span className="text-right">ฝาก</span>
-            <span className="text-right">ยอดสะสม</span>
+            <span>ช่วงเวลา</span>
+            <span>งาน</span>
+            <span className="text-right">ระยะเวลา</span>
+            <span className="text-right">รวม</span>
           </div>
           <ol className="divide-y divide-rule">
             <li className={`px-5 py-6 sm:px-8 ${ledgerCols}`}>
@@ -117,7 +117,7 @@ export default function Home() {
                 <Reveal variant="print" className="mt-2 lg:mt-0">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <h3 className="text-lg font-extrabold">{job.title}</h3>
-                    {job.current && <span className="stamp mb-1">ทำงานอยู่ตอนนี้</span>}
+                    {job.current && <span className="stamp mb-1">งานปัจจุบัน</span>}
                   </div>
                   <p className="text-muted">
                     {job.url ? <a href={job.url} className="underline-offset-4 hover:underline">{job.company}</a> : job.company}
@@ -131,11 +131,11 @@ export default function Home() {
                   <p className="mt-3 text-sm text-muted">{job.tech.join(', ')}</p>
                 </Reveal>
                 <p className="mt-4 flex justify-between font-bold lg:mt-0 lg:block lg:text-right">
-                  <span className="text-sm font-normal text-muted lg:sr-only">ฝาก</span>
+                  <span className="text-sm font-normal text-muted lg:sr-only">ระยะเวลา</span>
                   <Tenure sign="+" periods={[job]} />
                 </p>
                 <p className={`mt-1 flex justify-between font-bold lg:mt-0 lg:block lg:text-right ${job.current ? 'text-rose' : ''}`}>
-                  <span className="text-sm font-normal text-muted lg:sr-only">ยอดสะสม</span>
+                  <span className="text-sm font-normal text-muted lg:sr-only">รวม</span>
                   <Tenure periods={history.slice(0, i + 1)} />
                 </p>
               </li>
@@ -144,7 +144,7 @@ export default function Home() {
           <div className="border-t-2 border-ink px-5 py-6 sm:px-8">
             {training.map((t) => (
               <div key={t.title} className="lg:grid lg:grid-cols-[8.5rem_1fr] lg:gap-6">
-                <p className="text-muted">อบรมเพิ่ม <span className="figures font-bold">{t.year}</span></p>
+                <p className="text-muted">อบรม <span className="figures font-bold">{t.year}</span></p>
                 <div className="mt-1 max-w-2xl lg:mt-0">
                   <h3 className="font-extrabold">{t.title}</h3>
                   <p className="text-muted">{t.org}</p>
@@ -159,7 +159,7 @@ export default function Home() {
       {/* ---------- About ---------- */}
       <section id="about" className="scroll-mt-20 bg-ink text-sheet">
         <div className="container-page grid gap-10 py-20 sm:py-28 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-          <h2 className="display text-4xl sm:text-5xl">จากการบ้านสมัยเรียน สู่ระบบที่ใช้กันทุกสาขา</h2>
+          <h2 className="display text-4xl sm:text-5xl">เกี่ยวกับผม</h2>
           <div className="space-y-5 text-lg leading-relaxed text-sheet/85">
             {profile.about.map((p) => (
               <p key={p}>{p}</p>
@@ -170,8 +170,8 @@ export default function Home() {
 
       {/* ---------- Skills ---------- */}
       <section id="skills" className="container-page scroll-mt-20 py-20 sm:py-28">
-        <h2 className="section-title">เครื่องมือที่หยิบใช้บ่อย</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">ไม่ได้เก่งทุกตัวเท่ากัน แต่ทุกตัวในนี้เคยใช้ทำงานหรือทำโปรเจคจริงมาแล้ว ยกเว้นแถวสุดท้ายที่กำลังเรียนอยู่</p>
+        <h2 className="section-title">ทักษะและเครื่องมือ</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">ที่เคยใช้ทั้งในงานประจำและโปรเจคส่วนตัว ส่วนแถวสุดท้ายกำลังศึกษาเพิ่มครับ</p>
         <dl className="mt-10 border-t-2 border-ink">
           {skills.map((s) => (
             <div key={s.group} className="grid gap-x-8 gap-y-2 border-b border-ink/25 py-5 md:grid-cols-[17rem_1fr] md:items-baseline">
@@ -191,15 +191,15 @@ export default function Home() {
           <div className="sheet grid overflow-hidden md:grid-cols-[16rem_1fr]">
             <div className="perforated relative isolate grid min-h-44 place-items-center overflow-hidden border-b-2 md:border-b-0 md:border-r-2">
               <Rosette seed="contact" colors={['#2f7a6c', '#b8325a', '#b07d1c']} className="absolute left-1/2 top-1/2 -z-10 w-[24rem] -translate-x-1/2 -translate-y-1/2" />
-              <span className="display rounded-lg bg-sheet px-4 py-1 text-2xl">ใบฝาก</span>
+              <span className="display rounded-lg bg-sheet px-4 py-1 text-2xl">ติดต่อ</span>
             </div>
             <div className="p-6 sm:p-12">
-              <h2 className="section-title">ฝากข้อความไว้ได้เลยครับ</h2>
+              <h2 className="section-title">ทักมาคุยกันได้ครับ</h2>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-                มีงานอยากให้ช่วย หรืออยากคุยกันก่อน ทักมาทาง LinkedIn ได้ ถ้าเป็นเรื่องโค้ดของโปรเจคไหน จะเปิด Issue ใน GitHub ของโปรเจคนั้นก็ได้ครับ
+                สนใจร่วมงานหรือมีอะไรอยากสอบถาม ส่งข้อความมาทาง LinkedIn ได้เลย ถ้าเจอปัญหาในโปรเจคไหน เปิด Issue ไว้ใน GitHub ได้ครับ
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={profile.links.linkedin} className="btn-solid">ส่งข้อความทาง LinkedIn</a>
+                <a href={profile.links.linkedin} className="btn-solid">ทักทาง LinkedIn</a>
                 <a href={profile.links.github} className="btn-line">ดู GitHub</a>
               </div>
             </div>
