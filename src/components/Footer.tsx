@@ -30,6 +30,7 @@ export function Footer() {
         <div>
           <p className="text-sm font-bold text-white">ช่องทางติดต่อ</p>
           <ul className="mt-3 space-y-2 text-sm">
+            <li><a href={profile.links.resume} className="transition hover:text-white hover:underline">เรซูเม่</a></li>
             <li><a href={profile.links.linkedin} className="transition hover:text-white hover:underline">LinkedIn</a></li>
             <li><a href={profile.links.github} className="transition hover:text-white hover:underline">GitHub</a></li>
             <li><a href={`${profile.links.github}/portfolio`} className="transition hover:text-white hover:underline">โค้ดของเว็บนี้</a></li>
