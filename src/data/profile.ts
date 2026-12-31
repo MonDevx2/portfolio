@@ -16,6 +16,7 @@ export const profile = {
   links: {
     github: 'https://github.com/MonDevx2',
     linkedin: 'https://th.linkedin.com/in/peemapod-neamkur-a3b6721a8',
+    resume: 'https://drive.google.com/file/d/1W34b4kcc-tOjXjesyK2YIhLCm6R8J7xs/view',
   },
 };
 

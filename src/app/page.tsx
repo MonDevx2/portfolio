@@ -35,8 +35,9 @@ export default function Home() {
           <p className="mt-6 max-w-lg text-lg leading-relaxed">{profile.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#projects" className="btn-solid">ดูผลงาน</a>
+            <a href={profile.links.resume} className="btn-line">ดูเรซูเม่</a>
             <a href={profile.links.linkedin} className="btn-line">LinkedIn</a>
-            <a href={asset('/docs/MonDevx-Portfolio-TH.pdf')} className="btn-line">ดาวน์โหลด PDF</a>
+            <a href={asset('/docs/MonDevx-Portfolio-TH.pdf')} className="btn-line">PDF รวมผลงาน</a>
           </div>
         </div>
         <Microprint text="MONDEVX FULL STACK DEVELOPER" className="text-ink" />
