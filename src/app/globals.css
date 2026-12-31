@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-line-seed), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0b1730;
+  --color-ink-2: #14284f;
+  --color-gold: #f5c451;
+  --color-gold-dark: #b7861b;
+  --color-paper: #f7f8fb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-slate-800 antialiased;
+}
+
+::selection {
+  @apply bg-gold text-ink;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility section-title {
+  @apply text-2xl font-extrabold tracking-tight text-ink sm:text-3xl;
+}
+
+@utility eyebrow {
+  @apply text-sm font-bold text-gold-dark;
+}
+
+@utility tag {
+  @apply inline-flex items-center rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-bold text-slate-600;
+}
+
+@utility btn {
+  @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition;
+}
+
+@utility btn-gold {
+  @apply btn bg-gold text-ink hover:bg-[#ffd36e];
+}
+
+@utility btn-ghost {
+  @apply btn border border-white/25 text-white hover:bg-white/10;
+}
+
+@utility btn-outline {
+  @apply btn border border-slate-300 bg-white text-ink hover:border-ink;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-gold-dark;
+}
