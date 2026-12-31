@@ -48,7 +48,7 @@ export const projects: Project[] = [
       { title: 'รายงานสำหรับผู้บริหาร', detail: 'ADR, RevPAR, Occupancy และ Night Audit ปิดยอดประจำวัน พร้อม Export CSV' },
       { title: 'สิทธิ์และความปลอดภัย', detail: 'JWT แบบ stateless ร่วมกับ RBAC ระดับเมธอด 4 บทบาท และบันทึกทุกเหตุการณ์สำคัญลง Audit Log' },
       { title: 'ตัดสต็อกแบบ atomic', detail: 'ลงค่ามินิบาร์เข้า Folio และตัดสต็อกใน Transaction เดียว ยอดเงินกับสต็อกเลยตรงกันเสมอ' },
-      { title: 'แจ้งเตือนแขก', detail: 'ส่งผ่าน LINE Notify หรือ Webhook และเก็บประวัติการส่งทุกครั้ง' },
+      { title: 'แจ้งเตือนแขก', detail: 'ส่งผ่าน LINE Messaging API หรือ Webhook และเก็บประวัติการส่งทุกครั้ง' },
     ],
     stack: [
       { layer: 'Backend', items: 'Spring Boot 4.0.11, Java 21, Spring Security 7, JPA (Hibernate 7), Flyway 11, OpenAPI 3' },
